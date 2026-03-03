@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 9,
-    "identityHash": "9a3b0565cc739f9a390608c50e4491ab",
+    "identityHash": "78ebaf73f1f5ce0b6919d8ba05aee6d2",
     "entities": [
       {
         "tableName": "recurring_expenses",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT, `description` TEXT, `price` REAL, `everyXRecurrence` INTEGER, `recurrence` INTEGER, `firstPayment` INTEGER, `currencyCode` TEXT NOT NULL, `notifyForExpense` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT, `description` TEXT, `price` REAL, `everyXRecurrence` INTEGER, `recurrence` INTEGER, `firstPayment` INTEGER, `currencyCode` TEXT NOT NULL, `notifyForExpense` INTEGER NOT NULL, `isSplit` INTEGER NOT NULL, `splitBetweenPeople` INTEGER NOT NULL)",
         "fields": [
           {
             "fieldPath": "id",
@@ -53,6 +53,18 @@
           {
             "fieldPath": "notifyForExpense",
             "columnName": "notifyForExpense",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isSplit",
+            "columnName": "isSplit",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "splitBetweenPeople",
+            "columnName": "splitBetweenPeople",
             "affinity": "INTEGER",
             "notNull": true
           }
@@ -201,7 +213,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '9a3b0565cc739f9a390608c50e4491ab')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '78ebaf73f1f5ce0b6919d8ba05aee6d2')"
     ]
   }
 }
